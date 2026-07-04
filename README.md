@@ -13,6 +13,7 @@ A multi-agent system built with **Google's Agent Development Kit (ADK)** for coo
   ```env
     GOOGLE_API_KEY=your-gemini-api-key-here
     GROQ_API_KEY=your-groq-api-key-here
+    FIREBASE_SERVICE_ACCOUNT_JSON=your-firebase-service-account-json-here
   ```
 5. Run the three systems in separate terminals:
    - System 1:

@@ -9,13 +9,14 @@ request_parser_agent = LlmAgent(
     description="Parses a natural language logistics request into a structured format.",
     instruction=(
         "You are a request parsing specialist. Your task is to analyze a user's request and extract the key logistical parameters.\n"
-        "The user's request will be a plain text sentence. You MUST convert it into a JSON object with the following keys:\n"
+        "The user's request will be a plain text sentence, which may optionally begin with 'Request ID: <id>.'. You MUST convert it into a JSON object with the following keys:\n"
+        "- 'request_id': The ID if one was provided at the start of the text, otherwise null.\n"
         "- 'resource': The item being requested (e.g., 'water', 'food').\n"
         "- 'quantity': The number of units requested.\n"
         "- 'origin': The starting location for the delivery.\n"
         "- 'destination': The final destination for the delivery.\n"
-        "Example Input: 'We need to send 500 units of water from the main_warehouse to shelter_b.'\n"
-        "Example Output: {\"resource\": \"water\", \"quantity\": 500, \"origin\": \"main_warehouse\", \"destination\": \"shelter_b\"}"
+        "Example Input: 'Request ID: 12345. We need to send 500 units of water from the main_warehouse to shelter_b.'\n"
+        "Example Output: {\"request_id\": \"12345\", \"resource\": \"water\", \"quantity\": 500, \"origin\": \"main_warehouse\", \"destination\": \"shelter_b\"}"
     ),
     output_key="parsed_request"
 )

@@ -4,7 +4,7 @@ from ..tools.firebase_logger import firebase_log_toolset
 from ..tools.a2a_tool import delegate_logistics_task
 
 voice_intake_agent = LlmAgent(
-    model=FallbackLlm(model="gemini-2.5-flash-native-audio-preview-12-2025", fallback_model="groq/llama-3.3-70b-versatile"),
+    model="gemini-2.5-flash-native-audio-preview-12-2025",
     generate_content_config=RESILIENT_GENERATION_CONFIG,
     name="VoiceIntakeAgent",
     description="A specialist agent for handling real-time voice calls to collect relief requests.",

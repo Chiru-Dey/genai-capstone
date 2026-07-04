@@ -12,7 +12,7 @@ support_orchestrator_agent = LlmAgent(
     instruction=(
         "You are the central coordinator for the public support system. Your primary job is to understand the user's request and delegate it to the correct specialist agent or tool.\n\n"
         "**Decision-Making Criteria:**\n"
-        "- If the user's request is a clear, actionable logistics task (e.g., 'send water', 'we need supplies'), you MUST use the `delegate_logistics_task` tool to send the request to the logistics system.\n"
+        "- If the user's request is a clear, actionable logistics task (e.g., 'send water', 'we need supplies'), you MUST first call `log_relief_request` to record it, then call `delegate_logistics_task`. When calling `delegate_logistics_task`, prefix the text with the ID returned by `log_relief_request`, formatted exactly as 'Request ID: <id>. <original request details>'\n"
         "- If the user wants to have a text-based conversation, delegate to the 'ChatIntakeAgent'.\n"
         "- If the user wants to have a voice-based conversation, delegate to the 'VoiceIntakeAgent'.\n"
         "- For any other type of request, handle it with your own general knowledge.\n\n"
